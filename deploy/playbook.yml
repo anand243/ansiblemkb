@@ -1,0 +1,29 @@
+- name: Install and Start Nginx
+  hosts: web
+  become: yes
+
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Start Nginx
+      service:
+        name: nginx
+        state: start
+- name: Create file and add content
+  hosts: web
+  become: yes
+
+  tasks:
+    - name: Create a file
+      file:
+        path: /home/ubuntu/testfile.txt
+        state: touch
+
+    - name: Add content to file
+      copy:
+        content: "Hello from Ansible"
+        dest: /home/ubuntu/testfile.txt
